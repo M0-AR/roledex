@@ -6,6 +6,8 @@
 
 **MIT licensed · local-first · no sign-up required for the preview.**
 
+**Live demo:** [https://m0-ar.github.io/roledex/](https://m0-ar.github.io/roledex/) — preview, Knowledge Lattice, Academy and static workspace demo, served from this repository by GitHub Pages.
+
 ![Roledex demo walkthrough — hero, workspace views and dataset export](docs/assets/demo-walkthrough.gif)
 
 ## Executive abstract
@@ -75,7 +77,7 @@ The bundled demonstration snapshot contains **220 active roles, 175 employers an
 
 ## Preview it without installing anything
 
-Open **[preview.html](preview.html)** in a browser served from this folder — on GitHub Pages it is the repository home page, while GitHub's file viewer shows its HTML source rather than the rendered page. The preview is a static site with three parts:
+Open the live site at **[m0-ar.github.io/roledex](https://m0-ar.github.io/roledex/)**, or open **[preview.html](preview.html)** in a browser served from a local clone (GitHub's file viewer shows its HTML source rather than the rendered page). The preview is a static site with three parts:
 
 1. **Live product preview** — the real Roledex interface reading a bundled snapshot inside an embedded frame. Use the eight tabs to switch views, or the six workflow shortcuts to jump straight to a task (find a role, track an employer, save a search, work a lead list, export a dataset, read the evidence). Searches, saves, watchlist runs, messages, downloads and retention runs all work. Refresh resets the snapshot; your real database is never touched.
 2. **The Knowledge Lattice** — a 24-signal, 6-cluster systems game with keyboard support, a 2D fallback and no timer.
@@ -402,11 +404,12 @@ node --check preview/preview-3d.mjs
 - **Static workspace:** desktop, phone (390×844) and tablet (768×1024) browser passes cover the Market Atlas states and interactions, API-key dialog, search/filter chips, pagination, job detail, lead saving, company navigation, follow/employees/posts, account messaging and invitations, watchlist create/run/pause/delete, dataset downloads, governance retention/deletion, reduced motion and forced no-WebGL fallback — with zero console, page or network errors against the local server. The record and its caveats are in [docs/UI.md](docs/UI.md).
 - **Static product preview:** browser checks verify the eight demo tabs and keyboard roving focus, lazy iframe loading and posters, all six workflow shortcuts, clipboard copy with fallback, all 24 Lattice signals with persistence and completion, all 18 Academy questions and best-score persistence, no horizontal overflow at 390 px, reduced-motion behavior and 2D gameplay — with no page errors.
 - **Demo snapshot:** 220 roles, 175 employers, 543 people, 4 leads, 1 finalized day and two real Parquet downloads (`roledex-2026-12-19.parquet` and its provenance variant). The static demo passes deep-link, write-flow, download, mobile and offline checks with no console errors.
+- **Live Pages check (2026-12-27):** `https://m0-ar.github.io/roledex/` is served from `main` / `(root)`; the root redirect preserved query and hash, the preview embedded the chosen demo view, the Dataset tab, Lattice WebGL initialization and a direct `demo/?tab=stats#stats` deep link all worked with no page errors or failed local requests.
 - **API counts:** 74 REST operations across 63 paths, each with a unique `operation_id`; 36 deterministic MCP tools.
 
 ## GitHub Pages
 
-The repository contains everything GitHub Pages needs; **Pages itself must be enabled once in repository settings** and this README does not claim it is already live.
+GitHub Pages is enabled for this repository: **Deploy from a branch → `main` → `/ (root)`**, published at **[https://m0-ar.github.io/roledex/](https://m0-ar.github.io/roledex/)**. The setup is reproducible in any fork:
 
 1. Push the repository to GitHub on the `main` branch.
 2. In **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, branch **`main`**, folder **`/ (root)`**, then **Save**.
