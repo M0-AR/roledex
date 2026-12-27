@@ -1,0 +1,14 @@
+{
+  "2026-12-19": {
+    "base": {
+      "file": "roledex-2026-12-19.parquet",
+      "bytes": 666757,
+      "disposition": "attachment; filename=\"jobs-2026-12-19.parquet\""
+    },
+    "provenance": {
+      "file": "roledex-2026-12-19-provenance.parquet",
+      "bytes": 674073,
+      "disposition": "attachment; filename=\"jobs-2026-12-19.parquet\""
+    }
+  }
+}

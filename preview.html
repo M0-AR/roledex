@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roledex — See the job market as a living system</title>
+  <meta name="description" content="Explore Roledex: a local-first job market index with a live product demo, a 3D systems game, an 18-question Academy and an MIT-licensed codebase behind it.">
+  <meta name="theme-color" content="#070a0e">
+  <meta property="og:title" content="Roledex — See the job market as a living system">
+  <meta property="og:description" content="A local-first job market index, workspace, REST API, MCP server and open dataset. Explore the demo, play the Knowledge Lattice and learn the system.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="docs/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070a0e'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23c8f25d'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c8f25d' stroke-opacity='.45' stroke-width='3'/%3E%3Ccircle cx='53' cy='32' r='4' fill='%2373b9ff'/%3E%3Ccircle cx='21' cy='49' r='4' fill='%23f5c36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./preview/preview.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Roledex home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-opacity=".28" stroke-width="1.4"/>
+            <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+            <circle cx="27" cy="16" r="2.2" fill="#73b9ff"/>
+            <circle cx="10.5" cy="24.5" r="2.2" fill="#f5c36b"/>
+            <path d="M16 3v6M5.5 21.5l5.2-3M10.5 24.5l5.5-8.5" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="brand-name">Roledex</span>
+        <span class="brand-tag">local-first</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#demo">Product demo</a>
+        <a href="#lattice">Knowledge Lattice</a>
+        <a href="#academy">Academy</a>
+        <a href="#audiences">Who it is for</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#quickstart">Quickstart</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-small" href="./README.md">README</a>
+        <a class="btn btn-primary btn-small" href="./demo/">Open demo <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow pill"><span class="live-dot" aria-hidden="true"></span> Open source · MIT · Local-first</p>
+          <h1 id="hero-title">See the job market as a <span class="accent">living system.</span></h1>
+          <p class="hero-lead">Roledex collects public job listings politely, keeps every claim tied to evidence, and turns one SQLite file into a searchable workspace, a typed dataset, a REST API and 36 MCP tools for AI agents.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#demo">Explore the product demo <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost btn-large" href="#lattice">Play the Knowledge Lattice</a>
+          </div>
+          <p class="hero-note">No sign-up · No install · The demo runs directly from static files.</p>
+        </div>
+
+        <div class="hero-visual" aria-label="A map of the Roledex system: public jobs feed a local index, which powers a workspace, exports and agent tools.">
+          <div class="system-card">
+            <div class="system-card-head">
+              <span class="status-chip"><span class="live-dot" aria-hidden="true"></span> Demo snapshot</span>
+              <span class="system-version">v0.2.0</span>
+            </div>
+            <div class="system-map" aria-hidden="true">
+              <span class="map-orbit map-orbit-outer"></span>
+              <span class="map-orbit map-orbit-inner"></span>
+              <span class="map-spoke spoke-a"></span>
+              <span class="map-spoke spoke-b"></span>
+              <span class="map-spoke spoke-c"></span>
+              <span class="map-spoke spoke-d"></span>
+              <span class="map-core">R</span>
+              <span class="map-sat sat-a" title="Public job listings"></span>
+              <span class="map-sat sat-b"></span>
+              <span class="map-sat sat-c"></span>
+              <span class="map-sat sat-d"></span>
+              <span class="map-label label-a">Public jobs</span>
+              <span class="map-label label-b">Workspace</span>
+              <span class="map-label label-c">Exports</span>
+              <span class="map-label label-d">REST + MCP</span>
+            </div>
+            <div class="system-card-foot">
+              <div><span class="mono-label">INDEX</span><strong>SQLite + FTS5</strong></div>
+              <div><span class="mono-label">SURFACE</span><strong>8 views · 74 operations</strong></div>
+              <div><span class="mono-label">AGENTS</span><strong>36 MCP tools</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats-band" aria-label="Bundled demo snapshot statistics">
+          <div class="stat"><dt>Active roles</dt><dd>220</dd><span>in the demo index</span></div>
+          <div class="stat"><dt>Employers</dt><dd>175</dd><span>with company profiles</span></div>
+          <div class="stat"><dt>People</dt><dd>543</dd><span>in the local graph</span></div>
+          <div class="stat"><dt>REST operations</dt><dd>74</dd><span>across 63 paths</span></div>
+          <div class="stat"><dt>MCP tools</dt><dd>36</dd><span>for AI agents</span></div>
+          <div class="stat"><dt>Workspace views</dt><dd>8</dd><span>one local API</span></div>
+        </dl>
+        <p class="stats-caption">Figures reflect the bundled static demo snapshot. Live collections vary with your watchlists and source availability.</p>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Live product preview</p>
+          <h2 id="demo-title">The actual workspace, loaded from a snapshot.</h2>
+          <p class="section-lead">Pick a view below. This is Roledex’s real interface reading bundled demo data, so searches, saves, downloads and drafts all work without a server. Refresh resets the snapshot; your real database is never touched.</p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Workspace views" id="demo-tablist">
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-overview" aria-selected="true" aria-controls="demo-panel" tabindex="0" data-view="overview">Overview</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-search" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="search">Jobs</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-companies" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="companies">Companies</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-watchlists" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="watchlists">Watchlists</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-leads" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="leads">Leads</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-account" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="account">Account</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-dataset" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="dataset">Dataset</button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-stats" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-view="stats">Insights</button>
+        </div>
+
+        <div class="demo-panel" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-overview" tabindex="0">
+          <div class="demo-shell is-loading" id="demo-shell" aria-busy="true">
+            <div class="browser-top">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url" aria-label="Demo address">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.3"/></svg>
+                <span id="demo-browser-url">roledex.local/#overview</span>
+              </div>
+              <a class="browser-open" id="demo-open-tab" href="./demo/#overview" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="demo-viewport">
+              <div class="demo-poster" id="demo-poster">
+                <img id="demo-poster-image" src="./docs/assets/workspace-overview.webp" alt="Roledex Overview showing KPI cards, the Market Atlas and workflow shortcuts." width="1440" height="900" decoding="async">
+              </div>
+              <div class="demo-skeleton" id="demo-skeleton" aria-hidden="true">
+                <span class="skeleton-line skeleton-line-a"></span>
+                <span class="skeleton-line skeleton-line-b"></span>
+                <span class="skeleton-line skeleton-line-c"></span>
+                <span class="skeleton-line skeleton-line-d"></span>
+                <span class="skeleton-line skeleton-line-e"></span>
+                <span class="skeleton-line skeleton-line-f"></span>
+                <p id="demo-skeleton-text">Loading the Overview workspace…</p>
+              </div>
+              <div class="demo-slow" id="demo-slow-note" hidden>
+                <p>Still loading. The demo may be slow on this connection.</p>
+                <a class="btn btn-ghost btn-small" id="demo-slow-link" href="./demo/#overview" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a>
+              </div>
+              <iframe id="demo-frame" title="Roledex interactive product demo" loading="lazy" hidden></iframe>
+            </div>
+          </div>
+          <div class="demo-meta">
+            <p id="demo-caption" aria-live="polite">Live counts, the Market Atlas and workflow entry points at a glance.</p>
+            <a id="demo-all-pages" href="./demo/?tab=overview#overview" target="_blank" rel="noopener">Browse all pages <span aria-hidden="true">↗</span></a>
+          </div>
+          <noscript><p class="noscript-note">The interactive preview needs JavaScript. You can still <a href="./demo/">open the static demo directly</a>.</p></noscript>
+        </div>
+
+        <div class="shortcuts" aria-label="Workflow shortcuts">
+          <button type="button" class="shortcut-card" data-demo-view="search">
+            <span class="shortcut-num">01</span>
+            <strong>Find a role</strong>
+            <span>Search, filter and sort, then open a full job dossier.</span>
+          </button>
+          <button type="button" class="shortcut-card" data-demo-view="companies">
+            <span class="shortcut-num">02</span>
+            <strong>Track an employer</strong>
+            <span>See hiring activity, employees and company posts.</span>
+          </button>
+          <button type="button" class="shortcut-card" data-demo-view="watchlists">
+            <span class="shortcut-num">03</span>
+            <strong>Save a search</strong>
+            <span>Create a watchlist, run it on demand and pause it.</span>
+          </button>
+          <button type="button" class="shortcut-card" data-demo-view="leads">
+            <span class="shortcut-num">04</span>
+            <strong>Work a lead list</strong>
+            <span>Collect roles, people and companies in one place.</span>
+          </button>
+          <button type="button" class="shortcut-card" data-demo-view="dataset">
+            <span class="shortcut-num">05</span>
+            <strong>Export a dataset</strong>
+            <span>Download CSV, JSONL or typed Parquet with provenance.</span>
+          </button>
+          <button type="button" class="shortcut-card" data-demo-view="stats">
+            <span class="shortcut-num">06</span>
+            <strong>Read the evidence</strong>
+            <span>Quality, fill rates, retention controls and audit history.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lattice-section" id="lattice" aria-labelledby="lattice-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Interactive systems game</p>
+          <h2 id="lattice-title">The Knowledge Lattice</h2>
+          <p class="section-lead">Twenty-four signals connect the public web to a local index, an evidence trail and an agent interface. Each prompt describes a real Roledex decision — click the matching glowing node to light it up.</p>
+        </div>
+
+        <div class="lattice-tags" aria-label="Game details">
+          <span class="tag">24 signals</span>
+          <span class="tag">6 clusters</span>
+          <span class="tag">No timer</span>
+          <span class="tag">Keyboard friendly</span>
+          <span class="tag">2D fallback included</span>
+        </div>
+
+        <div class="lattice-layout">
+          <div class="lattice-visual">
+            <div class="lattice-stage" id="lattice-stage" data-cluster="index">
+              <canvas id="lattice-canvas" aria-hidden="true"></canvas>
+              <div class="lattice-fallback" id="lattice-fallback" hidden>
+                <p class="eyebrow">2D signal map</p>
+                <h3 id="lattice-fallback-title">The 2D signal map is active.</h3>
+                <p id="lattice-fallback-text">Every mission still works with the signal buttons beside the stage.</p>
+                <div class="lattice-fallback-nodes" id="lattice-fallback-nodes"></div>
+              </div>
+              <div class="lattice-hud" aria-hidden="true">
+                <span class="hud-chip" id="lattice-count">0 / 24 signals lit</span>
+                <span class="hud-chip hud-chip-soft" id="lattice-status">Cluster 1 of 6</span>
+              </div>
+              <p class="lattice-hint" id="lattice-hint">Drag to orbit · scroll to zoom · click a glowing signal</p>
+            </div>
+            <div class="lattice-controls">
+              <div class="lattice-chips" id="lattice-chips" role="group" aria-label="Focus a cluster"></div>
+              <div class="lattice-view-actions">
+                <button type="button" class="btn btn-ghost btn-small" id="lattice-pause" aria-pressed="false">Pause motion</button>
+                <button type="button" class="btn btn-ghost btn-small" id="lattice-reset">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lattice-panel" aria-label="Knowledge Lattice mission">
+            <div class="lattice-panel-top">
+              <span class="cluster-badge" id="lattice-cluster">Index</span>
+              <span class="lattice-step" id="lattice-step">Signal 1 of 24</span>
+            </div>
+            <div class="lattice-progress" role="presentation"><span id="lattice-progress-fill"></span></div>
+            <h3 class="lattice-prompt" id="lattice-prompt">Which foundation lets a reader and a writer work side by side?</h3>
+            <p class="lattice-prompt-summary" id="lattice-prompt-summary">Index · A single local file holds canonical jobs, provenance and fast full-text search.</p>
+            <div class="lattice-options" id="lattice-options" role="group" aria-label="Choose the matching signal"></div>
+            <div class="lattice-feedback" id="lattice-feedback" role="status" aria-live="polite"></div>
+            <button type="button" class="btn btn-primary lattice-next" id="lattice-next" hidden>Next signal →</button>
+            <div class="lattice-complete" id="lattice-complete" hidden>
+              <p class="eyebrow">Constellation complete</p>
+              <h4><span id="lattice-complete-count">24</span> of 24 signals lit.</h4>
+              <p>You can now explain how collection, storage, evidence and agent interfaces fit together — and where the safety boundaries sit.</p>
+              <div class="lattice-complete-actions">
+                <a class="btn btn-primary" href="#academy">Take the 18-question Academy</a>
+                <button type="button" class="btn btn-ghost" id="lattice-complete-reset">Replay the lattice</button>
+              </div>
+            </div>
+            <p class="sr-only" id="lattice-announcer" aria-live="polite"></p>
+          </aside>
+        </div>
+
+        <div class="lattice-under">
+          <p class="lattice-help">Prefer 2D or keyboard only? Use the four signal buttons in the mission panel. WebGL is an enhancement; the game is fully playable without it or without a mouse.</p>
+          <details class="lattice-directory">
+            <summary>See all 24 signals and their status</summary>
+            <div class="directory-list" id="lattice-directory-list"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section academy-section" id="academy" aria-labelledby="academy-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Learning lab</p>
+          <h2 id="academy-title">The Roledex Academy: 18 questions, zero timer.</h2>
+          <p class="section-lead">A short, friendly check of what makes the system work — from SQLite and polite collection to provenance, webhooks and MCP scopes. Every answer explains itself.</p>
+        </div>
+
+        <div class="academy-grid">
+          <div class="academy-card" aria-label="Roledex Academy quiz">
+            <div class="academy-top">
+              <div>
+                <p class="mono-label">ACADEMY</p>
+                <h3>The 3-minute system check</h3>
+              </div>
+              <div class="academy-meta">
+                <span id="academy-progress-text">Question 1 of 18</span>
+                <span id="academy-score">Score 0</span>
+                <span id="academy-best">Best: not set</span>
+              </div>
+            </div>
+            <div class="academy-bar"><span id="academy-progress-fill"></span></div>
+
+            <div class="academy-play" id="academy-play">
+              <p class="academy-chapter" id="academy-chapter">Index</p>
+              <h3 class="academy-question" id="academy-question" tabindex="-1">Where does Roledex keep jobs, provenance and its full-text search index?</h3>
+              <div class="academy-options" id="academy-options" role="group" aria-label="Answer choices"></div>
+              <div class="academy-feedback" id="academy-feedback" role="status" aria-live="polite"></div>
+              <button type="button" class="btn btn-primary" id="academy-next" hidden>Next question →</button>
+            </div>
+
+            <div class="academy-result" id="academy-result" hidden>
+              <p class="eyebrow">Your result</p>
+              <h3 id="academy-result-heading" tabindex="-1">Academy complete</h3>
+              <p class="academy-result-score" id="academy-result-score">0 / 18</p>
+              <p class="academy-result-tier" id="academy-result-tier">Curious explorer</p>
+              <p class="academy-result-line" id="academy-result-line"></p>
+              <div class="academy-result-actions">
+                <button type="button" class="btn btn-primary" id="academy-retake">Retake the Academy</button>
+                <a class="btn btn-ghost" href="#lattice">Replay the Lattice</a>
+              </div>
+            </div>
+            <p class="sr-only" id="academy-announcer" aria-live="polite"></p>
+          </div>
+
+          <aside class="academy-guide" aria-label="Academy chapters">
+            <p class="eyebrow">Six chapters</p>
+            <h3>What the questions cover</h3>
+            <ol class="chapter-list">
+              <li><span>01</span><div><strong>Index</strong><p>SQLite, WAL mode, FTS5 and one canonical schema.</p></div></li>
+              <li><span>02</span><div><strong>Collect</strong><p>Public guest endpoints, pacing, backoff, details and watchlists.</p></div></li>
+              <li><span>03</span><div><strong>Data</strong><p>Daily snapshots, typed Parquet, manifests, checksums and retention.</p></div></li>
+              <li><span>04</span><div><strong>Evidence</strong><p>Provenance, quality snapshots, field-level events and signed webhooks.</p></div></li>
+              <li><span>05</span><div><strong>Network</strong><p>The local simulated account, safety warm-up and graph workflows.</p></div></li>
+              <li><span>06</span><div><strong>Interface &amp; Agents</strong><p>REST, MCP, scopes, credits, confirmations and error codes.</p></div></li>
+            </ol>
+            <p class="academy-note">Your best score stays in this browser only. Nothing is sent anywhere.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section audiences-section" id="audiences" aria-labelledby="audiences-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">One codebase, many jobs to be done</p>
+          <h2 id="audiences-title">Built for the people who ask “what is really happening in this market?”</h2>
+          <p class="section-lead">Whether you need a board-level view or a clean Parquet file, the same local index and evidence trail serve you.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card" style="--card-color:#c8f25d">
+            <span class="audience-icon" aria-hidden="true">E</span>
+            <h3>Executives</h3>
+            <p>See hiring direction, employer activity and data coverage at a glance — with honest limits about what a local index can and cannot claim.</p>
+            <ul><li>Market Atlas and KPI overview</li><li>Auditable quality metrics</li><li>Shareable exports and reports</li></ul>
+          </article>
+          <article class="audience-card" style="--card-color:#73b9ff">
+            <span class="audience-icon" aria-hidden="true">B</span>
+            <h3>Businesses</h3>
+            <p>Turn public job signals into hiring, sales and expansion decisions without standing up a data team first.</p>
+            <ul><li>Watchlists for target roles</li><li>Company and people context</li><li>Lead lists your team can work</li></ul>
+          </article>
+          <article class="audience-card" style="--card-color:#f5c36b">
+            <span class="audience-icon" aria-hidden="true">R</span>
+            <h3>Researchers</h3>
+            <p>Build a reproducible dataset with dated snapshots, typed columns, manifests, hashes and provenance for every observation.</p>
+            <ul><li>Parquet, CSV and JSONL</li><li>Manifest and SHA-256 checksums</li><li>Change history and audit trail</li></ul>
+          </article>
+          <article class="audience-card" style="--card-color:#76e3b0">
+            <span class="audience-icon" aria-hidden="true">A</span>
+            <h3>Analysts</h3>
+            <p>Spend your time finding the signal, not repairing a scraper. Query a canonical 30-column dataset with clear field definitions.</p>
+            <ul><li>SQLite + FTS5 locally</li><li>DuckDB-friendly Parquet</li><li>Quality snapshots and fill rates</li></ul>
+          </article>
+          <article class="audience-card" style="--card-color:#ff8980">
+            <span class="audience-icon" aria-hidden="true">01</span>
+            <h3>Beginners</h3>
+            <p>Start with a guided path through the product. The Academy and Knowledge Lattice explain each layer in plain language — no data engineering background required.</p>
+            <ul><li>Interactive product demo</li><li>2D and keyboard-friendly game</li><li>Beginner guide in the README</li></ul>
+          </article>
+          <article class="audience-card" style="--card-color:#c7b3ff">
+            <span class="audience-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Developers &amp; agents</h3>
+            <p>Call documented HTTP endpoints or typed MCP tools, inspect the MIT-licensed code, and extend the collector or workspace on your terms.</p>
+            <ul><li>74 REST operations, OpenAPI docs</li><li>36 MCP tools with scopes</li><li>No-build frontend and CLI</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Architecture &amp; trust</p>
+          <h2 id="architecture-title">A small system with visible seams.</h2>
+          <p class="section-lead">Every layer has one job, and every claim can be traced back to where it came from. That is what makes Roledex useful to a developer and defensible in a boardroom.</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-flow" aria-label="Roledex data flow">
+            <div class="flow-row">
+              <span class="flow-num">01</span>
+              <div><p class="flow-kicker">Collect</p><h3>Public guest job pages, paced politely</h3><p>Randomized delays, exponential backoff on 429/5xx, a hard stop on auth walls, bounded detail fetches and redaction before storage.</p></div>
+            </div>
+            <div class="flow-row">
+              <span class="flow-num">02</span>
+              <div><p class="flow-kicker">Store &amp; index</p><h3>One SQLite file with WAL and FTS5</h3><p>Jobs, companies, provenance, events, leads, watchlists and the simulated account graph live together in a portable local database.</p></div>
+            </div>
+            <div class="flow-row">
+              <span class="flow-num">03</span>
+              <div><p class="flow-kicker">Serve</p><h3>FastAPI, workspace and MCP from one process</h3><p>74 REST operations, 8 no-build views and 36 MCP tools share the same policies, scopes, quotas and local credit accounting.</p></div>
+            </div>
+            <div class="flow-row">
+              <span class="flow-num">04</span>
+              <div><p class="flow-kicker">Prove</p><h3>Dated exports, events and signed webhooks</h3><p>Daily Parquet, CSV and JSONL snapshots ship with a manifest and SHA-256 hashes. Field-level events and HMAC-signed webhooks make change visible.</p></div>
+            </div>
+            <div class="flow-row">
+              <span class="flow-num">05</span>
+              <div><p class="flow-kicker">Explain</p><h3>Quality metrics with their method attached</h3><p>Fill rates describe this local index only. The methodology, sample size and field predicates ship alongside the numbers.</p></div>
+            </div>
+          </div>
+
+          <div class="trust-grid">
+            <article class="trust-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3l7 3v5c0 4.5-2.8 8.2-7 10-4.2-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.5"/><path d="M8.8 12l2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Safe by boundary</h3>
+              <p>Collection uses public guest endpoints only. The account layer is a deterministic local simulation — it never logs in to LinkedIn or sends account requests.</p>
+            </article>
+            <article class="trust-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="5" r="1.8" fill="currentColor"/></svg>
+              </span>
+              <h3>Measured, not assumed</h3>
+              <p>Quality snapshots report local fill rates with sample size and definitions. They are not market-wide coverage claims, and the UI says so.</p>
+            </article>
+            <article class="trust-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h10M7 13h6M7 17h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Evidence attached</h3>
+              <p>Provenance records source, extraction method, observation times and confidence. Job events keep field-level before/after values; exports carry hashes.</p>
+            </article>
+            <article class="trust-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Open and inspectable</h3>
+              <p>MIT licensed, with a no-build frontend, documented API, tested MCP tool list and workflows you can run locally. No black-box data pipeline.</p>
+            </article>
+            <div class="trust-strip" aria-label="System facts">
+              <div><span>Storage</span><strong>SQLite + FTS5</strong></div>
+              <div><span>Exports</span><strong>Parquet · CSV · JSONL</strong></div>
+              <div><span>Canonical columns</span><strong>30 (+11 provenance)</strong></div>
+              <div><span>License</span><strong>MIT</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quickstart-section" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Quickstart</p>
+          <h2 id="quickstart-title">From zero to a running workspace.</h2>
+          <p class="section-lead">You need Python 3.12+ and <code>uv</code>. The live app binds to your machine; the preview above needs none of this.</p>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span>terminal</span>
+              <button type="button" class="copy-btn" data-copy-target="quickstart-commands">Copy commands</button>
+            </div>
+            <pre><code id="quickstart-commands">uv venv .venv
+uv pip install --python .venv/bin/python -e ".[dev]"
+.venv/bin/roledex init-db
+.venv/bin/roledex serve</code></pre>
+            <p class="code-caption">Then open <code>http://127.0.0.1:8000/</code>. API docs are at <code>/docs</code>, agent notes at <code>/llms.txt</code> and MCP at <code>/mcp</code>.</p>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="start-steps">
+            <a class="start-step" href="#demo">
+              <span class="start-num">01</span>
+              <span><strong>Try the workspace preview</strong><small>Eight real views, loaded from a static snapshot.</small></span>
+              <span class="start-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="start-step" href="#lattice">
+              <span class="start-num">02</span>
+              <span><strong>Play the Knowledge Lattice</strong><small>Light all 24 signals without a timer.</small></span>
+              <span class="start-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="start-step" href="#academy">
+              <span class="start-num">03</span>
+              <span><strong>Test yourself in the Academy</strong><small>18 questions with an explanation for every answer.</small></span>
+              <span class="start-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="start-step" href="./README.md">
+              <span class="start-num">04</span>
+              <span><strong>Read the full README</strong><small>Beginner guide, API reference, evidence and screenshots.</small></span>
+              <span class="start-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-opacity=".28" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+              <circle cx="27" cy="16" r="2.2" fill="#73b9ff"/>
+              <circle cx="10.5" cy="24.5" r="2.2" fill="#f5c36b"/>
+            </svg>
+          </span>
+          <span class="brand-name">Roledex</span>
+        </a>
+        <p>Local-first job market infrastructure: a polite collector, a portable index, an evidence trail and interfaces for people and agents.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#demo">Product demo</a></li>
+          <li><a href="#lattice">Knowledge Lattice</a></li>
+          <li><a href="#academy">Academy</a></li>
+          <li><a href="#audiences">Who it is for</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Build with it</h3>
+        <ul>
+          <li><a href="./README.md">README</a></li>
+          <li><a href="./LICENSE">MIT license</a></li>
+          <li><a href="./docs/UI.md">UI notes</a></li>
+          <li><a href="./docs/PRODUCT-SPEC.md">Product specification</a></li>
+          <li><a href="./demo/">Static demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>MIT licensed · Built to be inspected.</span>
+      <span>Demo snapshot: 220 roles · 175 employers · 543 people</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./preview/preview.js"></script>
+</body>
+</html>

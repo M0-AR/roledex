@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roledex is a local-first job-market index with job search, employer intelligence, dataset exports, quality evidence and a 3D market atlas.">
+  <meta name="theme-color" content="#070a0e">
+  <title>Roledex — Local market intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c8f25d'/%3E%3Cstop offset='1' stop-color='%2376e3b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 23V9h7.2c3.2 0 5.3 1.8 5.3 4.7 0 2.2-1.2 3.7-3.2 4.3L23 23h-4.1l-3.2-4.5h-2V23H10Zm3.7-7.5h3c1.2 0 2-.7 2-1.8s-.8-1.8-2-1.8h-3v3.6Z' fill='%230b1207'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("roledex_theme");
+        document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
+      } catch (err) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preload" href="/static/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12.5h18"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12.5 21v-4h1"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5.5-5.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.5a6.5 6.5 0 0 1 4.5 5.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M19 4l2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3M20 4v7h-7M4 20v-7h7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 2.1 9.3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.7A8.5 8.5 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" data-goto="overview" aria-label="Roledex home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f25d"/><stop offset="1" stop-color="#76e3b0"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+          <path d="M10 23V9h7.2c3.2 0 5.3 1.8 5.3 4.7 0 2.2-1.2 3.7-3.2 4.3L23 23h-4.1l-3.2-4.5h-2V23H10Zm3.7-7.5h3c1.2 0 2-.7 2-1.8s-.8-1.8-2-1.8h-3v3.6Z" fill="#0b1207"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Roledex</span>
+          <span class="brand-sub">Market intelligence</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Workspace">
+        <p class="nav-label">Workspace</p>
+        <button type="button" class="nav-item tab active" data-tab="overview" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-overview"></use></svg><span>Overview</span>
+        </button>
+        <button type="button" class="nav-item tab" data-tab="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span>Jobs</span>
+        </button>
+        <button type="button" class="nav-item tab" data-tab="companies">
+          <svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg><span>Companies</span>
+        </button>
+        <button type="button" class="nav-item tab" data-tab="watchlists">
+          <svg class="icon" aria-hidden="true"><use href="#i-radar"></use></svg><span>Watchlists</span>
+        </button>
+        <button type="button" class="nav-item tab" data-tab="leads">
+          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>Leads</span>
+          <span class="nav-badge" id="nav-lead-count" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item tab" data-tab="account">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>Account</span>
+        </button>
+        <p class="nav-label">Data &amp; trust</p>
+        <button type="button" class="nav-item tab" data-tab="dataset">
+          <svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg><span>Dataset</span>
+        </button>
+        <button type="button" class="nav-item tab" data-tab="stats">
+          <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>Insights</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="local-card">
+          <div class="local-card-head">
+            <span class="local-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <div><strong>Local by design</strong><span id="local-health-text">Checking index</span></div>
+          </div>
+          <p>Your job index stays on this machine. No LinkedIn login, no cloud dependency.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="eyebrow" id="page-eyebrow">Workspace</span>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <form class="quick-search" id="quick-search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <label class="sr-only" for="quick-q">Quick job search</label>
+          <input id="quick-q" type="search" placeholder="Quick search roles, skills, companies…" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </form>
+        <div class="topbar-actions">
+          <span class="credits-pill" id="credits" title="Local API credits remaining">— credits</span>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+            <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm key-button" id="key-button" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><span>API access</span>
+          </button>
+          <span class="status-dot" id="health" role="status" aria-label="Checking API health" title="Checking health"></span>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section id="view-overview" class="view active" aria-labelledby="overview-heading">
+          <div class="overview-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span>Local market intelligence</p>
+              <h2 class="page-heading" id="overview-heading">Your market, in full view.</h2>
+              <p class="lede">Roledex turns a local-first job index into a clear picture of who is hiring, what they need, and how trustworthy each listing is.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-goto="search">Explore roles <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              <button type="button" class="btn btn-secondary btn-lg" data-goto="stats">Inspect methodology</button>
+            </div>
+          </div>
+
+          <article class="atlas-card" id="atlas-card" aria-labelledby="atlas-title">
+            <div class="atlas-copy">
+              <span class="atlas-badge"><span class="pulse-dot" aria-hidden="true"></span>Live index graph</span>
+              <h3 id="atlas-title">The Roledex Market Atlas</h3>
+              <p>A data-bound map of the real index. Markets, employers and skills become connected nodes through roles sampled from your local database. Hover for details, select a node, then open the roles behind it.</p>
+              <div class="atlas-summary" id="atlas-summary" aria-live="polite"><span class="skeleton sk-line" aria-hidden="true"></span></div>
+              <div class="atlas-legend" aria-label="Node types">
+                <span><i class="legend-dot market"></i>Market</span>
+                <span><i class="legend-dot company"></i>Employer</span>
+                <span><i class="legend-dot skill"></i>Skill</span>
+                <span><i class="legend-dot point"></i>Sampled role</span>
+              </div>
+              <div class="atlas-selection" id="atlas-selection" aria-live="polite"><span class="muted">Loading the live graph…</span></div>
+              <div class="atlas-nodes" id="atlas-node-list" role="group" aria-label="Atlas nodes"></div>
+              <details class="atlas-data">
+                <summary>View graph data as a table</summary>
+                <div id="atlas-table" class="table-shell compact"></div>
+              </details>
+            </div>
+            <div class="atlas-stage" id="atlas-stage">
+              <div class="atlas-aurora" aria-hidden="true"></div>
+              <div class="atlas-fallback" id="atlas-fallback" hidden></div>
+              <canvas id="atlas-canvas" aria-hidden="true"></canvas>
+              <div class="atlas-loader" id="atlas-loader">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="atlas-loader-text">Plotting market graph…</span>
+              </div>
+              <div class="atlas-tooltip" id="atlas-tooltip" hidden></div>
+              <div class="atlas-toolbar" id="atlas-toolbar" role="group" aria-label="Atlas view controls">
+                <button type="button" class="glass-btn text" id="atlas-pause" aria-label="Pause rotation" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg><span>Pause</span>
+                </button>
+                <button type="button" class="glass-btn text" id="atlas-reset" aria-label="Reset view">
+                  <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg><span>Reset</span>
+                </button>
+                <button type="button" class="glass-btn" id="atlas-zoom-in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                <button type="button" class="glass-btn" id="atlas-zoom-out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+              </div>
+              <div class="atlas-hint" id="atlas-hint">Drag to orbit · Click a node</div>
+            </div>
+          </article>
+
+          <div class="kpi-grid" id="overview-kpis" aria-live="polite" aria-busy="true">
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span><span class="skeleton sk-line"></span></div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel span-7">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Most requested skills</h3><p class="panel-sub">Roles in the active index that list each skill. Select one to filter the job index.</p></div>
+                <button type="button" class="link-btn" data-goto="search">All jobs <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+              <div id="overview-skills" class="bar-list" aria-live="polite"><p class="muted">Loading skill signal…</p></div>
+            </article>
+            <article class="panel span-5">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Data completeness</h3><p class="panel-sub">Field fill across the local index snapshot.</p></div>
+                <button type="button" class="link-btn" data-goto="stats">Methodology <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+              <div id="overview-quality" aria-live="polite"><p class="muted">Loading quality snapshot…</p></div>
+            </article>
+            <article class="panel span-8">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Latest roles</h3><p class="panel-sub">Fresh from the newest page of the index.</p></div>
+                <button type="button" class="link-btn" data-goto="search">Open job index <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+              <div id="overview-jobs" class="recent-list" aria-live="polite"><p class="muted">Loading recent roles…</p></div>
+            </article>
+            <article class="panel span-4">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Collection pulse</h3><p class="panel-sub">Health, scheduler and watchlists.</p></div>
+              </div>
+              <div id="overview-activity" aria-live="polite"><p class="muted">Checking collection status…</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-search" class="view" aria-labelledby="jobs-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Job index</p>
+              <h2 class="page-heading" id="jobs-heading">Jobs worth a closer look.</h2>
+              <p class="lede">Search every active role, open the evidence behind it, and save the ones that matter to your pipeline.</p>
+            </div>
+            <div class="view-meta" id="jobs-view-meta"></div>
+          </div>
+          <div class="jobs-layout">
+            <aside class="panel filter-panel" aria-label="Job filters">
+              <form id="search-form" class="filter-form">
+                <div class="field">
+                  <label for="f-q">Keywords</label>
+                  <div class="input-icon">
+                    <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                    <input id="f-q" type="search" placeholder="Title, skill or company" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-company">Company</label>
+                  <input id="f-company" type="text" placeholder="e.g. Amazon" autocomplete="off">
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-country">Country</label>
+                    <select id="f-country">
+                      <option value="">All countries</option>
+                      <option value="US">United States</option>
+                      <option value="DE">Germany</option>
+                      <option value="GB">United Kingdom</option>
+                      <option value="CA">Canada</option>
+                      <option value="IN">India</option>
+                      <option value="FR">France</option>
+                      <option value="NL">Netherlands</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-workplace">Workplace</label>
+                    <select id="f-workplace">
+                      <option value="">Anywhere</option>
+                      <option value="remote">Remote</option>
+                      <option value="hybrid">Hybrid</option>
+                      <option value="on_site">On-site</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-seniority">Seniority</label>
+                    <select id="f-seniority">
+                      <option value="">All levels</option>
+                      <option value="internship">Internship</option>
+                      <option value="entry_level">Entry level</option>
+                      <option value="associate">Associate</option>
+                      <option value="mid_senior">Mid–senior</option>
+                      <option value="director">Director</option>
+                      <option value="executive">Executive</option>
+                      <option value="not_applicable">Not applicable</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-employment">Employment</label>
+                    <select id="f-employment">
+                      <option value="">All types</option>
+                      <option value="full_time">Full-time</option>
+                      <option value="part_time">Part-time</option>
+                      <option value="contract">Contract</option>
+                      <option value="temporary">Temporary</option>
+                      <option value="internship">Internship</option>
+                      <option value="volunteer">Volunteer</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-posted">Posted</label>
+                    <select id="f-posted">
+                      <option value="">Any time</option>
+                      <option value="24h">Last 24 hours</option>
+                      <option value="7d">Last 7 days</option>
+                      <option value="30d">Last 30 days</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-sort">Sort by</label>
+                    <select id="f-sort">
+                      <option value="relevance">Relevance</option>
+                      <option value="newest">Newest first</option>
+                      <option value="salary">Salary (high to low)</option>
+                      <option value="applicants">Fewest applicants</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-skills">Skills</label>
+                  <input id="f-skills" type="text" placeholder="Comma separated, e.g. Python, SQL" autocomplete="off">
+                </div>
+                <div class="check-row">
+                  <label class="check"><input id="f-salary" type="checkbox"><span>Salary disclosed only</span></label>
+                  <label class="check"><input id="f-closed" type="checkbox"><span>Include closed roles</span></label>
+                </div>
+                <div class="filter-actions">
+                  <button type="submit" class="btn btn-primary">Apply filters</button>
+                  <button type="button" class="btn btn-ghost" id="filters-reset">Reset</button>
+                </div>
+              </form>
+            </aside>
+
+            <section class="job-list-panel" aria-label="Job results">
+              <div class="list-head">
+                <p class="result-meta" id="results-meta" aria-live="polite">Loading roles…</p>
+                <div class="chips" id="active-filters" aria-label="Active filters"></div>
+              </div>
+              <div id="results" class="job-list" aria-live="polite" aria-busy="false">
+                <div class="job-skeleton card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-title"></span><span class="skeleton sk-line"></span></div>
+                <div class="job-skeleton card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-title"></span><span class="skeleton sk-line"></span></div>
+                <div class="job-skeleton card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-title"></span><span class="skeleton sk-line"></span></div>
+              </div>
+              <nav class="pager" id="pager" aria-label="Job results pages"></nav>
+            </section>
+
+            <aside class="panel detail-panel" id="detail-panel" aria-label="Job details">
+              <div class="detail-mobile-head">
+                <button type="button" class="btn btn-ghost btn-sm" id="detail-back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>Back to results</button>
+              </div>
+              <div id="detail" class="detail-body" tabindex="-1">
+                <div class="empty-state">
+                  <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+                  <h3>Pick a role to inspect it</h3>
+                  <p>You’ll see the full description, normalized salary, skills, provenance evidence and quality signals here.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-companies" class="view" aria-labelledby="companies-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Employer intelligence</p>
+              <h2 class="page-heading" id="companies-heading">Know who is hiring.</h2>
+              <p class="lede">Explore employers in the index, their open roles and the profile data already collected.</p>
+            </div>
+            <div class="view-meta" id="companies-view-meta"></div>
+          </div>
+          <div class="split-layout">
+            <div class="split-main">
+              <form class="panel toolbar-form" id="company-form" role="search">
+                <div class="input-icon grow">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <label class="sr-only" for="co-q">Search companies</label>
+                  <input id="co-q" type="search" placeholder="Search company name…" autocomplete="off">
+                </div>
+                <label class="sr-only" for="co-industry">Industry</label>
+                <input id="co-industry" type="text" placeholder="Industry" autocomplete="off">
+                <label class="sr-only" for="co-country">Country code</label>
+                <input id="co-country" type="text" placeholder="Country (US, DE…)" maxlength="2" autocomplete="off" class="short-input">
+                <label class="sr-only" for="co-size">Company size</label>
+                <select id="co-size">
+                  <option value="">Any size</option>
+                  <option value="1-10">1–10</option>
+                  <option value="11-50">11–50</option>
+                  <option value="51-200">51–200</option>
+                  <option value="201-500">201–500</option>
+                  <option value="501-1000">501–1,000</option>
+                  <option value="1001-5000">1,001–5,000</option>
+                  <option value="5001-10000">5,001–10,000</option>
+                  <option value="10001+">10,001+</option>
+                </select>
+                <label class="check compact"><input id="co-hiring" type="checkbox"><span>Hiring</span></label>
+                <label class="check compact"><input id="co-profiled" type="checkbox"><span>Profiled</span></label>
+                <button type="submit" class="btn btn-secondary">Search</button>
+              </form>
+              <div class="list-head">
+                <p class="result-meta" id="company-meta" aria-live="polite">Loading companies…</p>
+              </div>
+              <div id="company-cards" class="company-grid" aria-live="polite"></div>
+            </div>
+            <aside class="panel split-side" id="company-detail" aria-label="Company details">
+              <div class="company-detail-mobile-head">
+                <button type="button" class="btn btn-ghost btn-sm" id="company-detail-back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>Back to companies</button>
+              </div>
+              <div id="company-detail-body">
+                <div class="empty-state">
+                  <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
+                  <h3>Select a company</h3>
+                  <p>Open a company card to see its profile, open roles and collected people signals.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-account" class="view" aria-labelledby="account-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Account &amp; network</p>
+              <h2 class="page-heading" id="account-heading">People, at a human scale.</h2>
+              <p class="lede">Review the local account state, warm up limits, connections, conversations and people search.</p>
+            </div>
+          </div>
+          <div class="notice-banner"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg><p><strong>Simulated account mode.</strong> Account, connection and messaging data here is local demo activity for workflow testing, not a live LinkedIn session.</p></div>
+          <div class="overview-grid">
+            <article class="panel span-12">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Account summary</h3><p class="panel-sub">Status and daily action limits.</p></div>
+              </div>
+              <div id="account-summary" aria-live="polite"><p class="muted">Loading account…</p></div>
+            </article>
+            <article class="panel span-6">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Connections</h3><p class="panel-sub">People already in the local network graph.</p></div>
+                <span class="pill gray" id="account-connections-count">—</span>
+              </div>
+              <div id="account-connections" class="people-list" aria-live="polite"><p class="muted">Loading connections…</p></div>
+            </article>
+            <article class="panel span-6">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Invitations</h3><p class="panel-sub">Pending and recent connection requests.</p></div>
+              </div>
+              <div id="account-invitations" class="people-list" aria-live="polite"><p class="muted">Loading invitations…</p></div>
+            </article>
+            <article class="panel span-6">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Conversations</h3><p class="panel-sub">Local messaging threads.</p></div>
+              </div>
+              <div id="account-conversations" class="people-list" aria-live="polite"><p class="muted">Loading conversations…</p></div>
+            </article>
+            <article class="panel span-6" id="account-conversation-panel">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Conversation</h3><p class="panel-sub">Open a thread to read and reply.</p></div>
+              </div>
+              <div id="account-conversation"><div class="empty-state compact"><p class="muted">Select a conversation to see its messages.</p></div></div>
+            </article>
+            <article class="panel span-12">
+              <div class="panel-head">
+                <div><h3 class="panel-title">People directory</h3><p class="panel-sub">Search the people captured in this local index.</p></div>
+                <span class="pill gray" id="people-meta">—</span>
+              </div>
+              <form class="toolbar-form" id="people-form" role="search">
+                <div class="input-icon grow">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <label class="sr-only" for="p-q">Search people</label>
+                  <input id="p-q" type="search" placeholder="Search name, headline, company or location…" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-secondary">Search people</button>
+              </form>
+              <div class="people-workspace">
+                <div id="people-cards" class="people-grid" aria-live="polite"><p class="muted">Loading people…</p></div>
+                <aside class="person-detail-panel" id="person-detail" aria-label="Person details">
+                  <div class="empty-state compact"><p class="muted">Select a person to see their profile.</p></div>
+                </aside>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-watchlists" class="view" aria-labelledby="watchlists-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Always-on searches</p>
+              <h2 class="page-heading" id="watchlists-heading">Let the right roles come to you.</h2>
+              <p class="lede">Create saved searches that collect and detail matching jobs on demand or on the scheduler.</p>
+            </div>
+            <div class="view-meta" id="watchlists-meta"></div>
+          </div>
+          <div class="split-layout">
+            <div class="split-main">
+              <div class="list-head">
+                <p class="result-meta" id="watchlists-count">Loading watchlists…</p>
+              </div>
+              <div id="watchlists" class="watchlist-grid" aria-live="polite"><p class="muted">Loading watchlists…</p></div>
+            </div>
+            <aside class="panel split-side">
+              <div class="panel-head">
+                <div><h3 class="panel-title">New watchlist</h3><p class="panel-sub">Define one focused search to monitor continuously.</p></div>
+              </div>
+              <form id="watchlist-form" class="filter-form">
+                <div class="field">
+                  <label for="w-name">Name</label>
+                  <input id="w-name" type="text" placeholder="e.g. Staff Data Engineer — US" required>
+                </div>
+                <div class="field">
+                  <label for="w-keywords">Keywords</label>
+                  <input id="w-keywords" type="text" placeholder="data engineer" required>
+                </div>
+                <div class="field">
+                  <label for="w-location">Location</label>
+                  <input id="w-location" type="text" placeholder="Worldwide" value="Worldwide">
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="w-posted">Posted within</label>
+                    <select id="w-posted">
+                      <option value="">Any time</option>
+                      <option value="24h">Last 24 hours</option>
+                      <option value="7d">Last 7 days</option>
+                      <option value="30d">Last 30 days</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="w-workplace">Workplace</label>
+                    <select id="w-workplace">
+                      <option value="">Any</option>
+                      <option value="remote">Remote</option>
+                      <option value="hybrid">Hybrid</option>
+                      <option value="on_site">On-site</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="w-employment">Employment</label>
+                  <select id="w-employment">
+                    <option value="">Any employment type</option>
+                    <option value="full_time">Full-time</option>
+                    <option value="part_time">Part-time</option>
+                    <option value="contract">Contract</option>
+                    <option value="temporary">Temporary</option>
+                    <option value="internship">Internship</option>
+                  </select>
+                </div>
+                <div class="check-row">
+                  <label class="check"><input id="w-easy" type="checkbox"><span>Easy apply only</span></label>
+                  <label class="check"><input id="w-active" type="checkbox" checked><span>Active immediately</span></label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add watchlist</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-leads" class="view" aria-labelledby="leads-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Saved pipeline</p>
+              <h2 class="page-heading" id="leads-heading">Roles you want to remember.</h2>
+              <p class="lede">Save roles from the job index into named lists, annotate them, and jump straight back to the source evidence.</p>
+            </div>
+          </div>
+          <article class="panel">
+            <div class="toolbar-form">
+              <div class="input-icon grow">
+                <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>
+                <label class="sr-only" for="leads-list">Filter leads by list</label>
+                <input id="leads-list" type="text" placeholder="Filter by list name…" autocomplete="off">
+              </div>
+              <button type="button" class="btn btn-secondary" id="leads-refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Refresh</button>
+            </div>
+            <div class="chips lead-list-chips" id="lead-lists" aria-label="Lead lists"></div>
+            <div id="leads" class="table-shell" aria-live="polite"><p class="muted">Loading leads…</p></div>
+          </article>
+        </section>
+
+        <section id="view-dataset" class="view" aria-labelledby="dataset-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Open data</p>
+              <h2 class="page-heading" id="dataset-heading">Your index, portable.</h2>
+              <p class="lede">Download the local job dataset in open formats, inspect its schema, and optionally include the provenance evidence behind each row.</p>
+            </div>
+            <div class="view-meta" id="dataset-meta"></div>
+          </div>
+          <div class="kpi-grid four" id="dataset-cards" aria-live="polite">
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+          </div>
+          <article class="panel">
+            <div class="panel-head">
+              <div><h3 class="panel-title">Exports</h3><p class="panel-sub">Authenticated downloads run in your browser and include your API key when one is configured.</p></div>
+              <label class="check"><input id="dataset-provenance" type="checkbox"><span>Include provenance</span></label>
+            </div>
+            <div class="download-grid" id="dataset-links" aria-live="polite"><p class="muted">Loading export links…</p></div>
+          </article>
+          <div class="overview-grid">
+            <article class="panel span-7">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Daily exports</h3><p class="panel-sub">Daily cohorts generated from the active index.</p></div>
+              </div>
+              <div id="dataset-days" class="table-shell" aria-live="polite"><p class="muted">Loading exported days…</p></div>
+            </article>
+            <article class="panel span-5">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Column catalog</h3><p class="panel-sub">Schema fields and population fill rate.</p></div>
+              </div>
+              <div id="dataset-columns" class="table-shell scroll-y" aria-live="polite"><p class="muted">Loading columns…</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-stats" class="view" aria-labelledby="stats-heading">
+          <div class="view-head">
+            <div>
+              <p class="eyebrow">Data &amp; trust</p>
+              <h2 class="page-heading" id="stats-heading">Understand the signal.</h2>
+              <p class="lede">Measure what the local index contains, how complete it is, and how collection and retention are configured.</p>
+            </div>
+            <div class="view-meta" id="stat-run">Loading collection status…</div>
+          </div>
+          <div class="kpi-grid four" id="stat-cards" aria-live="polite">
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+            <div class="kpi-card skeleton-card" aria-hidden="true"><span class="skeleton sk-label"></span><span class="skeleton sk-value"></span></div>
+          </div>
+          <div class="overview-grid">
+            <article class="panel span-4">
+              <div class="panel-head"><div><h3 class="panel-title">By country</h3><p class="panel-sub">Active jobs by market.</p></div></div>
+              <div id="stat-countries" class="bar-list" aria-live="polite"></div>
+            </article>
+            <article class="panel span-4">
+              <div class="panel-head"><div><h3 class="panel-title">Top employers</h3><p class="panel-sub">Companies with the most active jobs.</p></div></div>
+              <div id="stat-companies" class="bar-list" aria-live="polite"></div>
+            </article>
+            <article class="panel span-4">
+              <div class="panel-head"><div><h3 class="panel-title">Top skills</h3><p class="panel-sub">Most requested skills in active roles.</p></div></div>
+              <div id="stat-skills" class="bar-list" aria-live="polite"></div>
+            </article>
+            <article class="panel span-5">
+              <div class="panel-head"><div><h3 class="panel-title">Quality snapshot</h3><p class="panel-sub">Completeness of this local index only.</p></div></div>
+              <div id="quality-overview" aria-live="polite"><p class="muted">Loading quality snapshot…</p></div>
+            </article>
+            <article class="panel span-7">
+              <div class="panel-head"><div><h3 class="panel-title">Field coverage</h3><p class="panel-sub">Share of jobs with each field populated.</p></div></div>
+              <div id="stat-fill" class="bar-list" aria-live="polite"></div>
+            </article>
+            <article class="panel span-7" id="governance-panel">
+              <div class="panel-head">
+                <div><h3 class="panel-title">Retention &amp; deletion</h3><p class="panel-sub">Operator controls for data minimization and audited deletion.</p></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="governance-refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Refresh</button>
+              </div>
+              <div id="governance-status" aria-live="polite"><p class="muted">Loading retention policy…</p></div>
+              <div class="governance-actions">
+                <form id="retention-run-form" class="inline-form">
+                  <div class="field grow">
+                    <label for="retention-actor">Operator name for audit</label>
+                    <input id="retention-actor" type="text" placeholder="e.g. local-admin" autocomplete="username">
+                  </div>
+                  <button type="submit" class="btn btn-secondary">Run retention now</button>
+                </form>
+                <form id="deletion-form" class="inline-form deletion-form">
+                  <div class="field">
+                    <label for="delete-from">Delete from</label>
+                    <input id="delete-from" type="date">
+                  </div>
+                  <div class="field">
+                    <label for="delete-to">Delete to</label>
+                    <input id="delete-to" type="date">
+                  </div>
+                  <div class="field grow">
+                    <label for="delete-actor">Operator name for audit</label>
+                    <input id="delete-actor" type="text" placeholder="e.g. local-admin" autocomplete="username">
+                  </div>
+                  <button type="submit" class="btn btn-danger">Delete range</button>
+                </form>
+              </div>
+            </article>
+            <article class="panel span-5">
+              <div class="panel-head"><div><h3 class="panel-title">Deletion audit log</h3><p class="panel-sub">Recorded range deletions for this instance.</p></div></div>
+              <div id="deletion-audit" class="table-shell" aria-live="polite"><p class="muted">Loading audit log…</p></div>
+            </article>
+            <article class="panel span-12">
+              <div class="panel-head"><div><h3 class="panel-title">Methodology</h3><p class="panel-sub">How these metrics are defined and what they do not claim.</p></div></div>
+              <div id="quality-methodology" class="methodology" aria-live="polite"><p class="muted">Loading methodology…</p></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="key-dialog" aria-labelledby="key-dialog-title">
+    <form class="dialog-card" id="key-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">Local authentication</span>
+          <h2 id="key-dialog-title">API access</h2>
+        </div>
+        <button type="button" class="icon-btn" id="key-close" aria-label="Close API access dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <p class="dialog-copy">Add an API key when authentication is enabled on this Roledex instance. The key is stored only in this browser and sent with requests from this UI.</p>
+      <div class="field">
+        <label for="api-key">API key</label>
+        <div class="key-field">
+          <input id="api-key" type="password" placeholder="Paste your key" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn btn-secondary btn-sm" id="key-toggle">Show</button>
+        </div>
+        <p class="field-hint">Optional for local, unauthenticated installs. Operator actions such as retention need the operator key.</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="key-clear">Clear key</button>
+        <button type="submit" class="btn btn-primary">Save key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
